@@ -1,6 +1,6 @@
 # src/screens/LandingPage
 
-NOTE - " tqs-j1939 " @bei-api
+NOTE - URL API SOURCE : tqs-j1939 " @ https://github.com/b05313fsldsp/tqs-j1939
 
 http://localhost:8081/api/tutorials
 
