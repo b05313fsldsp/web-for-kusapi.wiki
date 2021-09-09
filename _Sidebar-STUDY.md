@@ -100,4 +100,91 @@ const sayHello = function() {
 };
 
 
+'''16:40 9/9/2021 - STUDY.a-hook-React Hook	:	https://github.com/b05313fsldsp/web-for-kusapi/wiki/_Sidebar-STUDY/_edit
 
+# 再來看一點特別的吧 - 函式中的函式	:	https://pjchender.blogspot.com/2016/03/javascriptfunction-statements-and.html
+
+看一下這段程式。先建立一個函式，name 屬性的值是 log，code 的內容是 console.log(a)，其中 a 是這個函式的參數。
+接著，我分別去執行 log(...)，會分別得到如下註解的結果：
+function log(a) {
+  console.log(a);
+}
+
+log(3); // 3
+log('Hello'); // 'Hello'
+log({ Country: 'Taiwan' });   // { Country: 'Taiwan' }
+
+把這些值指定成一個變數，然後再丟到函式當中，會得到一樣的結果：
+function log(a) {
+  console.log(a);
+}
+
+const number = 3;
+log(number); // 3
+
+const hello = 'Hello';
+log(hello); // 'Hello'
+
+const country = { Country: 'Taiwan' };
+log(country); // { Country: 'Taiwan' }
+
+# 如果這時候我的值是函式的話呢
+
+假設我們在 log() 裡面，放入一個 function expressions，而且是一個匿名函式（anonymous function），這時候我們等於是直接創造了一個函式來使用（create the function on the fly）：
+log(function() {
+  console.log('Hello');
+});
+如果看不太懂的話，可以想成這樣會比較容易理解：
+const anonymousFunction = function() {
+  console.log('Hello');
+};
+
+log(anonymousFunction);
+
+RUN	:	https://codepen.io/pen/
+
+1
+const anonymousFunction = function() {
+2
+  console.log('Hello');
+3
+};
+4
+​
+5
+log(anonymousFunction);
+Uncaught ReferenceError: log is not defined
+
+HINT	-	將 log( ) 做一下簡單的修改就可以了：
+function log(a) {
+  a();
+}
+
+const anonymousFunction = function() {
+  console.log('Hello');
+};
+
+log(anonymousFunction);   // Hello
+這樣，就可以在不用建立函式的情況下，直接去執行一個匿名函式。
+
+由於 JavaScript 非同步的特性，若想要確保程式執行的順序，常常會使用到回呼函式（callback function）這種方式，它內部的做法其實也就是把函式傳入另一個函式中去呼叫。
+這種傳入一個函式到另一個函式中去呼叫的方式在 JavaScript 中經常會使用到，特別是回呼函式（callback function）。
+
+# 程式範例
+// Function Statements
+function greet() {
+  console.log('Hi');
+}
+
+// Function Expressions
+var sayHello = function() {
+  console.log('Hello');
+};
+
+function log(a) {
+  a();
+}
+
+log(function() {
+  console.log('Hello');
+});
