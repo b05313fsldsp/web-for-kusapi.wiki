@@ -188,3 +188,71 @@ function log(a) {
 log(function() {
   console.log('Hello');
 });
+
+'''19:40 9/9/2021 - STUDY.a-hook-React Hook	:	https://github.com/b05313fsldsp/web-for-kusapi/wiki/_Sidebar-STUDY/_edit
+
+# 樣板字面值（Template literals／Template strings）
+「樣板字面值」方便我們可以直接在字串中帶入 JavaScript 表達式（expression），使用上只需要將原本字串的內容用反引號（鍵盤 1 左邊那個）包起來，需要帶入表達式的地方在使用 ${} 帶入即可。
+
+實際的應用像是這樣：
+
+// 帶入變數
+const favoritePhone = 'iPhone';
+
+console.log(`I want to buy the ${favoritePhone}`); // I want to buy the iPhone
+也可以帶入其他表達式：
+
+// 帶入加減數值運算
+const favoritePhone = 'Galaxy Note';
+const currentPrice = 31900;
+
+console.log(`The ${favoritePhone} is ${currentPrice} now.`);
+// The Galaxy Note is 31900 now.
+
+
+console.log(`The ${favoritePhone} is ${currentPrice * 0.7} now.`);
+// The Galaxy Note is 22330 now.
+「表達式」簡單來說就是當你給它一段程式碼去執行後，它會直接回傳一個值給你。若還不太清楚 statements 和 expressions 的差異，可以參考 [筆記] 進一步談JavaScript中函式的建立─function statements and function expressions。
+
+# 箭頭函式（arrow functions）
+箭頭函式是在 ES6 中另一種更簡便來定義函式的語法。傳統上我們會這樣定義 JavaScript 的函式：
+
+function showIphonePrice(currentPrice) {
+  return `The iPhone is ${currentPrice} now.`;
+}
+
+console.log(showIphonePrice(26900));
+// The iPhone is 26900 now.
+在 ES6 中則可以用箭頭函式讓它變得更精簡。箭頭函式的使用會把函式的參數放在前面的小括號 () 中，中間搭配 =>，原本函式執行的內容則放在最後的大括號 {} 中：
+
+const showIphonePrice = (currentPrice) => {
+  return `The iPhone is ${currentPrice} now.`;
+};
+
+console.log(showIphonePrice(26900));
+// The iPhone is 26900 now.
+如果在箭頭函式中只會回傳一個值而不需要做其他的操作的話，甚至可以精簡成這樣：
+
+const showIphonePrice = currentPrice => `The iPhone is ${currentPrice} now.`;
+
+console.log(showIphonePrice(26900));
+// The iPhone is 26900 now.
+
+HINT	-	ES6 - 箭頭函式（arrow functions）
+
+useEffect(() => STUDY.a-hook- 
+
+  useEffect( () => { history.push("/");}, [history, userInfo]);
+
+function log(a) {
+  a();
+}
+
+log(function() {  console.log('Hello'); } );
+
+const showIphonePrice = (currentPrice) => {  return `The iPhone is ${currentPrice} now.`; };
+  
+  											useEffect( () => { history.push("/");}, [history, userInfo]);
+  											
+  											
+function showIphonePrice(currentPrice) {  return `The iPhone is ${currentPrice} now.`; }
