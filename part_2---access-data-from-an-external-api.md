@@ -1,17 +1,15 @@
 ###### In the code above, gitHubUrl is a variable containing the GitHub API URL for the username deekshasharma. It's declared as a const because this value will not change. The State Hook below will allow the use of state in the <App> function component without writing a separate class component. userData is an object that is initially empty (useState({})). Once the data is fetched from the network, it will contain the user data (name, location, blog, and company). setUserData is equivalent to writing this.setState() to update the component state with the value of userData.
 ```
 const [userData, setUserData] = useState({});
-
+```
 ###### Next is the Effect Hook, which will allow you to perform side effect operations such as fetching data, clean up, or DOM manipulation. useEffect() takes as argument a function that will execute after the first render and after every component update. So this function is an apt place to call the getGitHubUserWithFetch() function, whose job is to get the user data from GitHub API and update the component. Passing a second argument to useEffect is optional. Passing an empty array [] ensures this effect will run just once; otherwise, it will run after every render.
-
+```
 useEffect(() => {
   getGitHubUserWithFetch();
 }, []);
-js
-getGitHubUserWithFetch() is an async function without implementation. We will write code inside this function shortly.
-
-Finally, the <App> component returns a header containing the text "GitHub User Data" and the user data (name, location, blog, and company) rendered inside a <div> element.
-
+```
+###### getGitHubUserWithFetch() is an async function without implementation. We will write code inside this function shortly. Finally, the <App> component returns a header containing the text "GitHub User Data" and the user data (name, location, blog, and company) rendered inside a <div> element.
+```
 return (
   <div className="App">
     <header className="App-header">
@@ -25,9 +23,9 @@ return (
     </div>
   </div>
 );
-js
+```
 Replace the contents in your src/App.css with the code below. The existing styles are slightly changed and new ones are added to display user data on the web page.
-
+```
 .App {
   text-align: center;
 }
@@ -59,9 +57,8 @@ Replace the contents in your src/App.css with the code below. The existing style
   background-color: #63b7af;
   border-radius: 2em;
 }
-css
-Get Data Using Fetch API
-Here is how to implement the getGitHubUserWithFetch() function. The code below uses async/await so that asynchronous code is readable and appears to be executing synchronously.
+```
+###### Get Data Using Fetch API - Here is how to implement the getGitHubUserWithFetch() function. The code below uses async/await so that asynchronous code is readable and appears to be executing synchronously.
 
 Though async functions always return a Promise, there is no need to return a value in this case since setUserData() is called with the resulting jsonData within the function itself.
 
