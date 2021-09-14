@@ -12,6 +12,34 @@ React 特色 – 為什麼我要用它？
 因為完全是 JS 操作 UI 的關係，使得它可以跟後端分離，達到即時互動、自動更新的效果
 只是一個 JS 函式庫，所以容量小易移植
 ```
+### ## 使用範例
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hello React!</title>
+    <script src="build/react.js"></script>
+    <script src="build/react-dom.js"></script>
+    <script src="https://npmcdn.com/babel-core@5.8.38/browser.min.js"></script>
+  </head>
+  <body>
+    <div id="example"></div>
+    <script type="text/babel">
+      ReactDOM.render(
+        <h1>Hello, world!</h1>,
+        document.getElementById('example')
+      );
+    </script>
+  </body>
+</html>
+```
+這是官網的例子，被我仁了
+我假設各位都知道 HTML 的語法，這裡不再贅述。
+首先，要用 React 的話，必須先引入 React 函式庫，你可以在你剛下載的 React 資料夾中找到。如第 6 行、第 7 行。
+第 8 行引入的是 babel 函式庫，用來編譯 JSX 成 JS，至於什麼是 JSX 稍後會解釋。
+12 行 ~ 17 行是重點，用 React 在 id 為 example 的元件內渲染出 h1 tag。
+
 
 
 
